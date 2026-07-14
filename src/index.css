@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  /* INSPIRE brand palette — extracted from inspireenvironmental.com */
+  --color-ink: #000000;
+  --color-abyss: #04120f; /* deep ocean black-teal for cinematic sections */
+  --color-deep: #082820; /* elevated dark surface */
+  --color-mint: #1de0b1; /* primary brand accent */
+  --color-mint-bright: #54ffd6; /* hover / glow accent */
+  --color-foam: #eff8f6; /* pale mint section background */
+  --color-mist: #707070; /* secondary text gray */
+  --color-tide: #52a5db; /* supporting blue */
+
+  --font-sans: 'Lato', 'Arial', sans-serif;
+  --font-display: 'Manrope', 'Lato', sans-serif;
+
+  --tracking-label: 0.1em;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+
+/* Editorial display type scale */
+.display-1 {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+
+.display-2 {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+
+.display-3 {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
+.eyebrow {
+  @apply text-xs font-bold uppercase tracking-label;
+}
+
+/* Reduced motion: kill transforms/animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
