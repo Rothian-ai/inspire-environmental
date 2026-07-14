@@ -73,6 +73,17 @@ body {
   @apply text-xs font-bold uppercase tracking-label;
 }
 
+/* Ambient light glows — radial gradients instead of gaussian blur for cheap GPU paint */
+.glow-mint {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(29, 224, 177, 0.16), transparent 72%);
+}
+
+.glow-tide {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(82, 165, 219, 0.14), transparent 72%);
+}
+
 /* Reduced motion: kill transforms/animations */
 @media (prefers-reduced-motion: reduce) {
   *,
